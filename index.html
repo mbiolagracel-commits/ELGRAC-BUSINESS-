@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a56">
+  <meta name="description" content="Gestion simple du stock, des ventes et des dépenses.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>ELGRAC BUSINESS</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">EB</div>
+  <div><strong>ELGRAC BUSINESS</strong><small>Gérez mieux. Vendez mieux. Grandissez.</small></div>
+</header>
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">TABLEAU DE BORD</p><h1>Bonjour 👋</h1><p class="muted">Voici le résumé de votre commerce.</p></div>
+    <span class="offline-pill"><i></i> Hors ligne disponible</span>
+  </section>
+
+  <section class="stats">
+    <article class="stat-card"><span>Ventes du jour</span><strong id="todaySales">0 FC</strong></article>
+    <article class="stat-card"><span>Bénéfice brut estimé</span><strong id="todayProfit">0 FC</strong></article>
+    <article class="stat-card"><span>Produits enregistrés</span><strong id="productCount">0</strong></article>
+    <article class="stat-card"><span>Alertes de stock</span><strong id="lowStockCount">0</strong></article>
+  </section>
+
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab active" data-view="dashboard">Accueil</button>
+    <button class="tab" data-view="products">Produits</button>
+    <button class="tab" data-view="sales">Ventes</button>
+    <button class="tab" data-view="expenses">Dépenses</button>
+    <button class="tab" data-view="report">Bilan</button>
+  </nav>
+
+  <section id="dashboard" class="view">
+    <div class="section-heading"><div><p class="eyebrow">APERÇU</p><h2>Activité du commerce</h2></div></div>
+    <div class="panel">
+      <h3>Stock à surveiller</h3>
+      <div id="lowStockList" class="empty">Aucun produit en alerte pour le moment.</div>
+    </div>
+    <div class="panel tip"><strong>Conseil</strong><p>Enregistrez d'abord vos produits avec leur prix d'achat, prix de vente et quantité disponible. Vous pourrez ensuite enregistrer vos ventes.</p></div>
+  </section>
+
+  <section id="products" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">INVENTAIRE</p><h2>Mes produits</h2></div></div>
+    <form id="productForm" class="panel form-grid">
+      <label>Nom du produit<input id="pName" required maxlength="60" placeholder="Ex. Biscuit"></label>
+      <label>Prix d'achat (FC)<input id="pBuy" required type="number" min="0" step="1" placeholder="500"></label>
+      <label>Prix de vente (FC)<input id="pSell" required type="number" min="0" step="1" placeholder="700"></label>
+      <label>Quantité en stock<input id="pQty" required type="number" min="0" step="1" placeholder="20"></label>
+      <label>Seuil d'alerte<input id="pAlert" type="number" min="0" step="1" value="5"></label>
+      <button class="primary full" type="submit">+ Ajouter le produit</button>
+    </form>
+    <div id="productList" class="list"></div>
+  </section>
+
+  <section id="sales" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">ENCAISSEMENTS</p><h2>Enregistrer une vente</h2></div></div>
+    <form id="saleForm" class="panel form-grid">
+      <label>Produit<select id="saleProduct" required><option value="">Choisir un produit</option></select></label>
+      <label>Quantité vendue<input id="saleQty" required type="number" min="1" step="1" value="1"></label>
+      <p id="salePreview" class="preview full">Sélectionnez un produit pour voir le total.</p>
+      <button class="primary full" type="submit">Enregistrer la vente</button>
+    </form>
+    <div class="section-heading compact"><h3>Ventes récentes</h3></div>
+    <div id="salesList" class="list"></div>
+  </section>
+
+  <section id="expenses" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">SORTIES D'ARGENT</p><h2>Mes dépenses</h2></div></div>
+    <form id="expenseForm" class="panel form-grid">
+      <label>Description<input id="eDescription" required maxlength="80" placeholder="Ex. Transport"></label>
+      <label>Montant (FC)<input id="eAmount" required type="number" min="1" step="1" placeholder="5000"></label>
+      <button class="primary full" type="submit">Ajouter la dépense</button>
+    </form>
+    <div id="expenseList" class="list"></div>
+  </section>
+
+  <section id="report" class="view hidden">
+    <div class="section-heading"><div><p class="eyebrow">RÉSULTATS</p><h2>Bilan du commerce</h2></div></div>
+    <div class="report-grid">
+      <article class="report-item"><span>Total des ventes</span><strong id="allSales">0 FC</strong></article>
+      <article class="report-item"><span>Coût des produits vendus</span><strong id="costOfSales">0 FC</strong></article>
+      <article class="report-item"><span>Bénéfice brut</span><strong id="grossProfit">0 FC</strong></article>
+      <article class="report-item"><span>Dépenses enregistrées</span><strong id="allExpenses">0 FC</strong></article>
+      <article class="report-item highlight"><span>Résultat estimé</span><strong id="netResult">0 FC</strong></article>
+    </div>
+    <p class="note">Le résultat estimé correspond au bénéfice brut moins les dépenses enregistrées. Il ne remplace pas une comptabilité complète.</p>
+    <button id="exportBtn" class="secondary">Exporter mes données (JSON)</button>
+    <button id="resetBtn" class="danger">Effacer toutes les données</button>
+  </section>
+</main>
+<footer>ELGRAC BUSINESS <span>•</span> Version de démarrage</footer>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

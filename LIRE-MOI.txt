@@ -1,0 +1,19 @@
+ELGRAC BUSINESS — VERSION DE DÉMARRAGE
+
+Contenu :
+- Gestion des produits et des quantités en stock
+- Enregistrement des ventes avec diminution automatique du stock
+- Calcul du chiffre d'affaires et du bénéfice brut
+- Enregistrement des dépenses et bilan estimé
+- Sauvegarde locale dans le navigateur
+- Cache hors connexion (après le premier chargement sur une adresse HTTPS)
+
+IMPORTANT :
+1. Cette version est un prototype de départ.
+2. Les données restent sur l'appareil et dans le navigateur utilisé.
+3. Exportez régulièrement une sauvegarde JSON depuis l'écran Bilan.
+4. Pour installer la PWA, les fichiers doivent être publiés sur un hébergement HTTPS.
+5. Une fois publiée et ouverte au moins une fois en ligne, elle peut être mise en cache et utilisée hors connexion.
+6. Ne désinstallez pas/ n'effacez pas les données du navigateur sans avoir exporté une sauvegarde.
+
+Prochaine étape : publier ces fichiers depuis le téléphone sur un hébergement HTTPS, puis utiliser le menu du navigateur « Ajouter à l'écran d'accueil » ou « Installer l'application ».
